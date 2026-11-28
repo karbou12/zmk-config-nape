@@ -12,29 +12,10 @@
 #include <behaviors/trackball_shift_reset.dtsi>
 #include <behaviors/trackball_direction_detection.dtsi>
 #include <dt-bindings/nape/common.h>
+#include <nape/behaviors.dtsi>
 #include <nape/combos.dtsi>
 
-// カスタムビヘイビアの定義
-
 / {
-    behaviors {
-        lt_mkp: lt_mkp {
-            compatible = "zmk,behavior-hold-tap";
-            bindings = <&mo>, <&mkp>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-        };
-
-        mod_mkp: mod_mkp {
-            compatible = "zmk,behavior-hold-tap";
-            bindings = <&kp>, <&mkp>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-        };
-    };
-
     // キーマップの定義
 
     keymap {
