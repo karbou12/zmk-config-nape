@@ -11,6 +11,7 @@
 #include <behaviors/trackball_shift_rotation.dtsi>
 #include <behaviors/trackball_shift_reset.dtsi>
 #include <behaviors/trackball_direction_detection.dtsi>
+#include <dt-bindings/nape/common.h>
 
 // カスタムビヘイビアの定義
 
@@ -43,7 +44,7 @@
         orientation0_layer {
             display-name = "0°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&lt_mkp L_SCROLL MB3  &mkp MB2  &mkp MB1  &mo L_BT_SEL  &mo L_BT_CLR  &mo L_ORIENTATION
             >;
         };
 
@@ -52,7 +53,7 @@
         orientation45_layer {
             display-name = "45°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -61,7 +62,7 @@
         orientation90_layer {
             display-name = "90°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -70,7 +71,7 @@
         orientation135_layer {
             display-name = "135°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -79,7 +80,7 @@
         orientation180_layer {
             display-name = "180°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -88,7 +89,7 @@
         orientation225_layer {
             display-name = "225°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -97,7 +98,7 @@
         orientation270_layer {
             display-name = "270°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -106,7 +107,7 @@
         orientation315_layer {
             display-name = "315°";
             bindings = <
-&lt_mkp 10 MB3  &mkp MB2  &mkp MB1  &mo 8  &mo 9  &mo 11
+&trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -142,7 +143,7 @@
         orientation_layer {
             display-name = "Orientation";
             bindings = <
-&to 2  &to 4  &to 6  &to 0  &to 5  &trans
+&to L_USB_WEST  &to L_USB_NORTH  &to L_USB_EAST  &to L_USB_SOUTH  &to L_USB_KIMON  &trans
             >;
         };
 
@@ -164,8 +165,8 @@
         // Key1、2同時押しでスクロールレイヤーへ
 
         combo_layer9 {
-            bindings = <&mo 10>;
-            key-positions = <1 2>;
+            bindings = <&mo L_SCROLL>;
+            key-positions = <NAPE_BTN_1 NAPE_BTN_2>;
             timeout-ms = <50>;
         };
     };

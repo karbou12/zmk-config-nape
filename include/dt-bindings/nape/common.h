@@ -1,0 +1,35 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#pragma once
+
+// Nape Front
+//╭────┬────┬────┬────╮
+//|  0 | TB |  1 |  2 |
+//╰────┴────┴────┴────╯
+// Nape Back from 1
+//╭────┬────┬────╮
+//|  3 |  4 |  5 |
+//╰────┴────┴────╯
+
+// front botton
+#define NAPE_BTN_0    0
+#define NAPE_BTN_1    1
+#define NAPE_BTN_2    2
+
+// back botton
+#define NAPE_BK_BTN_1 3
+#define NAPE_BK_BTN_2 4
+#define NAPE_BK_BTN_3 5
+
+// layer
+#define L_USB_SOUTH    0
+#define L_USB_WEST     2
+#define L_USB_NORTH    4
+#define L_USB_KIMON    5
+#define L_USB_EAST     6
+#define L_BT_SEL       8
+#define L_BT_CLR       9
+
+#define L_SCROLL      10
+#define L_ORIENTATION 11
+#define L_TB_SHIFT    12
