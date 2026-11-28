@@ -26,7 +26,7 @@
         orientation0_layer {
             display-name = "0°";
             bindings = <
-&lt_mkp L_SCROLL MB3  &mkp MB2  &mkp MB1  &mo L_BT_SEL  &mo L_BT_CLR  &mo L_ORIENTATION
+&td_spc_scrl_lang_tbs  &it_mkp L_TAB MB2  &it_mkp L_TAB MB1  &mo L_BT_SEL  &mo L_BT_CLR  &mo L_TB_SHIFT
             >;
         };
 
@@ -98,7 +98,7 @@
         btsel_layer {
             display-name = "Bluetooth Select";
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans  &bt BT_SEL 3  &bt BT_SEL 4
+&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none  &bt BT_SEL 3  &bt BT_SEL 4
             >;
         };
 
@@ -107,7 +107,7 @@
         btclr_layer {
             display-name = "Bluetooth Clear";
             bindings = <
-&none  &none  &none  &bt BT_CLR  &none  &bt BT_CLR_ALL
+&studio_unlock  &none  &none  &bt BT_CLR  &none  &bt BT_CLR_ALL
             >;
         };
 
@@ -116,16 +116,16 @@
         scroll_layer {
             display-name = "Scroll";
             bindings = <
-&mkp MB3  &mkp MB4  &mkp MB5  &trans  &trans  &trans
+&mkp MB3  &mkp MB4  &mkp MB5  &none  &none  &none
             >;
         };
 
-        // レイヤー11（使用向き選択レイヤー）
+        // レイヤー11（Snipeレイヤー）
 
-        orientation_layer {
-            display-name = "Orientation";
+        snipe_layer {
+            display-name = "Snipe";
             bindings = <
-&to L_USB_WEST  &to L_USB_NORTH  &to L_USB_EAST  &to L_USB_SOUTH  &to L_USB_KIMON  &trans
+&none  &mkp MB5  &mkp MB4  &none  &none  &none
             >;
         };
 
@@ -134,7 +134,16 @@
         trackball_shift_layer {
             display-name = "Trackball Shift";
             bindings = <
-&trans &tbr TB_CW_45  &tbr TB_CCW_45  &tb_reset  &trans  &trans
+&none  &tbr TB_CW_45  &tbr TB_CCW_45  &tb_reset  &none  &none
+            >;
+        };
+
+        // レイヤー13（Tabレイヤー）
+
+        tab_layer {
+            display-name = "Tab";
+            bindings = <
+&none  &kp RIGHT_TAB  &kp LEFT_TAB  &none  &none  &none
             >;
         };
     };

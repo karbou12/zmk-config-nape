@@ -6,11 +6,28 @@
     combos {
         compatible = "zmk,combos";
 
-        combo_layer9 {
-            bindings = <&mo L_SCROLL>;
+        combo_esc_scroll {
+            bindings = <&lt L_SCROLL ESC>;
             key-positions = <NAPE_BTN_1 NAPE_BTN_2>;
+            timeout-ms = <50>;
+        };
+
+        combo_center_win_snipe_layer {
+            bindings = <&lt_globe_macro L_SNIPE LC(C)>;
+            key-positions = <NAPE_BTN_0 NAPE_BTN_1>;
+            timeout-ms = <50>;
+        };
+
+        combo_max_win {
+            bindings = <&MAX_WIN>;
+            key-positions = <NAPE_BTN_0 NAPE_BTN_1 NAPE_BTN_2>;
+            timeout-ms = <50>;
+        };
+
+        combo_app_list {
+            bindings = <&globe_macro LS(A)>;
+            key-positions = <NAPE_BTN_0 NAPE_BTN_2>;
             timeout-ms = <50>;
         };
     };
 };
-
