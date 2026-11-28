@@ -12,6 +12,7 @@
 #include <behaviors/trackball_shift_reset.dtsi>
 #include <behaviors/trackball_direction_detection.dtsi>
 #include <dt-bindings/nape/common.h>
+#include <nape/combos.dtsi>
 
 // カスタムビヘイビアの定義
 
@@ -154,20 +155,6 @@
             bindings = <
 &trans &tbr TB_CW_45  &tbr TB_CCW_45  &tb_reset  &trans  &trans
             >;
-        };
-    };
-};
-
-/ {
-    combos {
-        compatible = "zmk,combos";
-
-        // Key1、2同時押しでスクロールレイヤーへ
-
-        combo_layer9 {
-            bindings = <&mo L_SCROLL>;
-            key-positions = <NAPE_BTN_1 NAPE_BTN_2>;
-            timeout-ms = <50>;
         };
     };
 };

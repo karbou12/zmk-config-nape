@@ -5,6 +5,7 @@ on:
       - my/develop
     paths:
       - 'boards/shields/nape/*'
+      - 'dts/**'
       - 'include/**'
       - 'src/**'
       - 'zephyr/**'
