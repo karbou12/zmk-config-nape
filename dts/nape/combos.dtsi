@@ -1,0 +1,16 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#include <dt-bindings/nape/common.h>
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        combo_layer9 {
+            bindings = <&mo L_SCROLL>;
+            key-positions = <NAPE_BTN_1 NAPE_BTN_2>;
+            timeout-ms = <50>;
+        };
+    };
+};
+
