@@ -21,12 +21,8 @@ config NAPE_DEFAULT_LAYER
 
 if ZMK_TRACKBALL_SHIFT
     config ZMK_TRACKBALL_SHIFT_LAZY_LOAD
+        default y if PMW3610_ALT
         default n
-
-    if CONFIG_PMW3610_ALT
-        config ZMK_TRACKBALL_SHIFT_LAZY_LOAD
-            default y
-    endif
 endif
 
 endif
