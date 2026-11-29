@@ -19,7 +19,58 @@ on:
   workflow_dispatch:
 
 jobs:
+  check-pr-build:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      run_build: ${{ steps.filter.outputs.run_build }}
+    steps:
+      - name: Check whether push would trigger this build
+        id: filter
+        uses: actions/github-script@v7
+        with:
+          script: |
+            if (context.eventName !== 'pull_request') {
+              core.setOutput('run_build', 'true');
+              return;
+            }
+
+            const pr = context.payload.pull_request;
+            const ignoredBranch = pr.head.ref === 'my/develop';
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+            });
+            const isDirectChild = (path, directory) => {
+              const relative = path.slice(directory.length + 1);
+              return path.startsWith(`${directory}/`) &&
+                relative.length > 0 &&
+                !relative.includes('/');
+            };
+            const matchesPushPath = (filename) =>
+              ['dts', 'include', 'src', 'zephyr'].some((directory) =>
+                filename.startsWith(`${directory}/`)) ||
+              isDirectChild(filename, 'boards/shields/nape') ||
+              filename === 'CMakeLists.txt' ||
+              isDirectChild(filename, 'snippets/nape-console') ||
+              isDirectChild(filename, 'snippets/nape-studio') ||
+              filename.startsWith('config_console/') ||
+              filename === 'build_console.yaml' ||
+              filename === '.github/workflows/build_console.yml';
+            const matchesPushPaths = files.some(({ filename, previous_filename }) =>
+              matchesPushPath(filename) ||
+              (previous_filename && matchesPushPath(previous_filename))
+            );
+
+            const runBuild = ignoredBranch || !matchesPushPaths;
+            core.info(`PR build required: ${runBuild}`);
+            core.setOutput('run_build', String(runBuild));
+
   build:
+    needs: check-pr-build
+    if: needs.check-pr-build.outputs.run_build == 'true'
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0
     with:
       config_path: "config_console"
