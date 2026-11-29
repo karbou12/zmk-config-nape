@@ -14,11 +14,55 @@ on:
       - 'config_zephyr/**'
       - 'build_zephyr.yaml'
       - '.github/workflows/build_zephyr.yml'
+      - '.github/scripts/check-pr-build.js'
   pull_request:
   workflow_dispatch:
 
 jobs:
+  check-pr-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run_build: ${{ steps.filter.outputs.run_build }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check whether push would trigger this build
+        id: filter
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const checkPrBuild = require('./.github/scripts/check-pr-build.js');
+            await checkPrBuild({
+              context,
+              github,
+              core,
+              filters: {
+                ignoredBranches: ['my/develop'],
+                recursiveDirectories: [
+                  'dts',
+                  'include',
+                  'src',
+                  'zephyr',
+                  'config_zephyr',
+                ],
+                directChildDirectories: [
+                  'boards/shields/nape',
+                  'snippets/nape-zephyr',
+                ],
+                exactFiles: [
+                  'CMakeLists.txt',
+                  'build_zephyr.yaml',
+                  '.github/workflows/build_zephyr.yml',
+                  '.github/scripts/check-pr-build.js',
+                ],
+              },
+            });
+
   build:
+    needs: check-pr-build
+    if: needs.check-pr-build.outputs.run_build == 'true'
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
     with:
       config_path: "config_zephyr"

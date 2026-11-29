@@ -15,11 +15,56 @@ on:
       - 'config_console/**'
       - 'build_console.yaml'
       - '.github/workflows/build_console.yml'
+      - '.github/scripts/check-pr-build.js'
   pull_request:
   workflow_dispatch:
 
 jobs:
+  check-pr-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run_build: ${{ steps.filter.outputs.run_build }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check whether push would trigger this build
+        id: filter
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const checkPrBuild = require('./.github/scripts/check-pr-build.js');
+            await checkPrBuild({
+              context,
+              github,
+              core,
+              filters: {
+                ignoredBranches: ['my/develop'],
+                recursiveDirectories: [
+                  'dts',
+                  'include',
+                  'src',
+                  'zephyr',
+                  'config_console',
+                ],
+                directChildDirectories: [
+                  'boards/shields/nape',
+                  'snippets/nape-console',
+                  'snippets/nape-studio',
+                ],
+                exactFiles: [
+                  'CMakeLists.txt',
+                  'build_console.yaml',
+                  '.github/workflows/build_console.yml',
+                  '.github/scripts/check-pr-build.js',
+                ],
+              },
+            });
+
   build:
+    needs: check-pr-build
+    if: needs.check-pr-build.outputs.run_build == 'true'
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0
     with:
       config_path: "config_console"
