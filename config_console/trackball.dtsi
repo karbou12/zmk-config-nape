@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: MIT
 #include <dt-bindings/zmk/input_transform.h>
 #include <dt-bindings/nape/common.h>
+#include <nape/mouse_gesture.dtsi>
 
 &trackball_listener {
     input-processors = <
         &zip_trackball_shift
+        &zip_mouse_gesture
     >;
 
     scroller {
@@ -23,6 +25,22 @@
         layers = <L_TB_SHIFT>;
         input-processors = <
             &zip_trackball_direction_detection
+        >;
+    };
+
+    tiling_layer {
+        layers = <L_TAB>;
+        input-processors = <
+            &zip_trackball_shift
+            &zip_tiling_gesture
+        >;
+    };
+
+    app_gesture_layer {
+        layers = <L_GEST_APP>;
+        input-processors = <
+            &zip_trackball_shift
+            &zip_app_gesture
         >;
     };
 };

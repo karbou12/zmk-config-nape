@@ -34,6 +34,7 @@
 #define L_SNIPE       11
 #define L_TB_SHIFT    12
 #define L_TAB         13
+#define L_GEST_APP    L_BT_CLR
 
 // shortcut
 #define LEFT_SPACE   LC(LEFT)
@@ -42,6 +43,19 @@
 #define EXPOSE       LC(DOWN)
 #define RIGHT_TAB    LS(LG(RBRC))
 #define LEFT_TAB     LS(LG(LBRC))
+
+#define MV_LEFT_WIN     kp LS(LG(LEFT))
+#define MV_RIGHT_WIN    kp LS(LG(RIGHT))
+#define MV_TOP_WIN      kp LS(LG(UP))
+#define MV_BOTTOM_WIN   kp LS(LG(DOWN))
+
+#define MV_TOP_LEFT_WIN      kp LG(LA(LEFT))
+#define MV_TOP_RIGHT_WIN     kp LG(LA(UP))
+#define MV_BOTTOM_LEFT_WIN   kp LG(LA(DOWN))
+#define MV_BOTTOM_RIGHT_WIN  kp LG(LA(RIGHT))
+
+#define ZOOM_PINCH_IN        kp LG(LA(EQUAL))
+#define ZOOM_PINCH_OUT       kp LG(LA(MINUS))
 
 // shortcut with globe
 #define APP_LIST   globe_macro LS(A)

@@ -11,8 +11,8 @@
         compatible = "zmk,combos";
 #endif
 
-        combo_esc_scroll {
-            bindings = <&lt L_SCROLL ESC>;
+        combo_esc_gesture {
+            bindings = <&mouse_gesture_kp 0 ESC>;
             key-positions = <NAPE_BTN_1 NAPE_BTN_2>;
             timeout-ms = <50>;
         };
@@ -30,7 +30,7 @@
         };
 
         combo_app_list {
-            bindings = <&globe_macro LS(A)>;
+            bindings = <&lt_globe_macro L_GEST_APP LS(A)>;
             key-positions = <NAPE_BTN_0 NAPE_BTN_2>;
             timeout-ms = <50>;
         };
