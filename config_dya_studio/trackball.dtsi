@@ -1,0 +1,50 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#include <input/processors/runtime-input-processor.dtsi>
+#include <dt-bindings/nape/common.h>
+
+&trackball_listener {
+    input-processors = <
+        &mouse_runtime_input_processor
+        &zip_trackball_shift
+    >;
+
+    scroller {
+        layers = <L_SCROLL>;
+        input-processors = <
+            &zip_trackball_shift
+            &zip_xy_to_scroll_mapper
+            &scroll_runtime_input_processor
+        >;
+    };
+
+    snipe_layer {
+        layers = <L_SNIPE>;
+        input-processors = <
+            &mouse_runtime_input_processor
+            &zip_trackball_shift
+            &zip_xy_scaler 1 4
+        >;
+    };
+
+    direction_detection {
+        layers = <L_TB_SHIFT>;
+        input-processors = <
+            &mouse_runtime_input_processor
+            &zip_trackball_direction_detection
+        >;
+    };
+};
+
+&trackball {
+    cpi = <800>;
+};
+
+&mouse_runtime_input_processor {
+    rotation-degrees = <270>;
+};
+
+&scroll_runtime_input_processor {
+    rotation-degrees = <270>;
+    x-invert;
+};
