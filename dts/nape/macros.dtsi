@@ -1,0 +1,18 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#include <dt-bindings/nape/common.h>
+
+/ {
+    macro {
+        globe_macro: globe_macro {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings
+                = <&macro_press   &kp GLOBE>
+                , <&macro_param_1to1>
+                , <&macro_tap     &kp MACRO_PLACEHOLDER>
+                , <&macro_release &kp GLOBE>
+                ;
+        };
+    };
+};

@@ -31,5 +31,18 @@
 #define L_BT_CLR       9
 
 #define L_SCROLL      10
-#define L_ORIENTATION 11
+#define L_SNIPE       11
 #define L_TB_SHIFT    12
+#define L_TAB         13
+
+// shortcut
+#define LEFT_SPACE   LC(LEFT)
+#define RIGHT_SPACE  LC(RIGHT)
+#define MISSION_CTRL LC(UP)
+#define EXPOSE       LC(DOWN)
+#define RIGHT_TAB    LS(LG(RBRC))
+#define LEFT_TAB     LS(LG(LBRC))
+
+// shortcut with globe
+#define APP_LIST   globe_macro LS(A)
+#define MAX_WIN    globe_macro LC(F)

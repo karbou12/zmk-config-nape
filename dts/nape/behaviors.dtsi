@@ -1,10 +1,32 @@
 // Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
 // SPDX-License-Identifier: MIT
+#include <dt-bindings/nape/common.h>
+#include "macros.dtsi"
+
 / {
     behaviors {
+        lt_td: lt_td {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&mo>, <&kp>;
+            hold-while-undecided;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <60>;
+        };
+
         lt_mkp: lt_mkp {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&mo>, <&mkp>;
+            hold-while-undecided;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <60>;
+        };
+
+        it_mkp: interrupted_mkp {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&mo>, <&mkp>;
+            flavor = "tap-unless-interrupted";
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
@@ -13,6 +35,21 @@
         mod_mkp: mod_mkp {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&kp>, <&mkp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+        };
+
+        td_spc_scrl_lang_tbs: td_b1 {
+            compatible = "zmk,behavior-tap-dance";
+            bindings = <&lt_td L_SCROLL SPACE>, <&lt L_TB_SHIFT LC(SPACE)>;
+            #binding-cells = <0>;
+            tapping-term-ms = <240>;
+        };
+
+        lt_globe_macro: lt_globe_macro {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&mo>, <&globe_macro>;
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
