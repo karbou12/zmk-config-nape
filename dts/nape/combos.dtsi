@@ -3,8 +3,13 @@
 #include <dt-bindings/nape/common.h>
 
 / {
+#if __has_include(<cormoran/runtime_combo/runtime_combo.h>)
+    runtime_combos_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
+#else
     combos {
         compatible = "zmk,combos";
+#endif
 
         combo_esc_scroll {
             bindings = <&lt L_SCROLL ESC>;
