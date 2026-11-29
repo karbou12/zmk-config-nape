@@ -14,6 +14,7 @@
 #include <dt-bindings/nape/common.h>
 #include <nape/behaviors.dtsi>
 #include <nape/combos.dtsi>
+#include "trackball.dtsi"
 
 / {
     // キーマップの定義

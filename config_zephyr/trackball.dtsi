@@ -1,0 +1,40 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#include <dt-bindings/zmk/input_transform.h>
+#include <dt-bindings/nape/common.h>
+
+&trackball_listener {
+    input-processors = <
+        &zip_trackball_shift
+    >;
+
+    scroller {
+        layers = <L_SCROLL>;
+        input-processors = <
+            &zip_trackball_shift
+            &zip_xy_scaler 1 16
+            &zip_xy_to_scroll_mapper
+            &zip_scroll_scaler 1 5
+            &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
+        >;
+    };
+
+    snipe_layer {
+        layers = <L_SNIPE>;
+        input-processors = <
+            &zip_trackball_shift
+            &zip_xy_scaler 1 4
+        >;
+    };
+
+    direction_detection {
+        layers = <L_TB_SHIFT>;
+        input-processors = <
+            &zip_trackball_direction_detection
+        >;
+    };
+};
+
+&trackball {
+    res-cpi = <800>;
+};
