@@ -144,7 +144,7 @@
         tab_layer {
             display-name = "Tab";
             bindings = <
-&none  &kp RIGHT_TAB  &kp LEFT_TAB  &none  &none  &none
+&mouse_gesture  &kp RIGHT_TAB  &kp LEFT_TAB  &none  &none  &none
             >;
         };
     };

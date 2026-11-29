@@ -1,0 +1,113 @@
+// Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+// SPDX-License-Identifier: MIT
+#include <dt-bindings/nape/common.h>
+#include <mouse-gesture.dtsi>
+
+&zip_mouse_gesture {
+    stroke-size = <100>;
+    enable-eager-mode;
+    suppress-movement;
+
+    ges_left_space {
+        pattern = <GESTURE_LEFT>;
+        bindings = <&kp LEFT_SPACE>;
+    };
+
+    ges_right_space {
+        pattern = <GESTURE_RIGHT>;
+        bindings = <&kp RIGHT_SPACE>;
+    };
+
+    ges_mission_ctrl {
+        pattern = <GESTURE_UP>;
+        bindings = <&kp MISSION_CTRL>;
+    };
+
+    ges_expose {
+        pattern = <GESTURE_DOWN>;
+        bindings = <&kp EXPOSE>;
+    };
+};
+
+/ {
+    input_processors {
+        zip_tiling_gesture: zip_tiling_gesture {
+            compatible = "zmk,input-processor-mouse-gesture";
+            #input-processor-cells = <0>;
+
+            stroke-size = <100>;
+            enable-eager-mode;
+            suppress-movement;
+
+            ges_left_win {
+                pattern = <GESTURE_LEFT>;
+                bindings = <&MV_LEFT_WIN>;
+            };
+
+            ges_right_win {
+                pattern = <GESTURE_RIGHT>;
+                bindings = <&MV_RIGHT_WIN>;
+            };
+
+            ges_top_win {
+                pattern = <GESTURE_UP>;
+                bindings = <&MV_TOP_WIN>;
+            };
+
+            ges_bottom_win {
+                pattern = <GESTURE_DOWN>;
+                bindings = <&MV_BOTTOM_WIN>;
+            };
+
+            ges_top_left_win {
+                pattern = <GESTURE_UP GESTURE_LEFT>;
+                bindings = <&MV_TOP_LEFT_WIN>;
+            };
+
+            ges_top_right_win {
+                pattern = <GESTURE_UP GESTURE_RIGHT>;
+                bindings = <&MV_TOP_RIGHT_WIN>;
+            };
+
+            ges_bottom_left_win {
+                pattern = <GESTURE_DOWN GESTURE_LEFT>;
+                bindings = <&MV_BOTTOM_LEFT_WIN>;
+            };
+
+            ges_bottom_right_win {
+                pattern = <GESTURE_DOWN GESTURE_RIGHT>;
+                bindings = <&MV_BOTTOM_RIGHT_WIN>;
+            };
+        };
+
+        zip_app_gesture: zip_app_gesture {
+            compatible = "zmk,input-processor-mouse-gesture";
+            #input-processor-cells = <0>;
+
+            stroke-size = <100>;
+            enable-eager-mode;
+            always-active;
+            suppress-movement;
+
+            ges_bri_dn {
+                pattern = <GESTURE_LEFT>;
+                bindings = <&kp C_BRI_DN>;
+            };
+
+            ges_bri_up {
+                pattern = <GESTURE_RIGHT>;
+                bindings = <&kp C_BRI_UP>;
+            };
+
+            ges_zoom_in {
+                pattern = <GESTURE_UP>;
+                bindings = <&ZOOM_PINCH_IN>;
+            };
+
+            ges_zoom_dn {
+                pattern = <GESTURE_DOWN>;
+                bindings = <&ZOOM_PINCH_OUT>;
+            };
+        };
+    };
+};

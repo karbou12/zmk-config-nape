@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/caksoylar
     - name: karbou12
       url-base: https://github.com/karbou12
+    - name: kot149
+      url-base: https://github.com/kot149
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -22,5 +24,8 @@ manifest:
     - name: zmk-rgbled-widget
       remote: karbou12
       revision: feature/color-indication-api
+    - name: zmk-mouse-gesture
+      remote: kot149
+      revision: v2
   self:
     path: config
