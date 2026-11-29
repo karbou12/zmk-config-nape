@@ -21,50 +21,42 @@ jobs:
   check-pr-build:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: read
     outputs:
       run_build: ${{ steps.filter.outputs.run_build }}
     steps:
+      - uses: actions/checkout@v4
       - name: Check whether push would trigger this build
         id: filter
         uses: actions/github-script@v7
         with:
           script: |
-            if (context.eventName !== 'pull_request') {
-              core.setOutput('run_build', 'true');
-              return;
-            }
-
-            const pr = context.payload.pull_request;
-            const ignoredBranch = pr.head.ref === 'my/develop';
-            const files = await github.paginate(github.rest.pulls.listFiles, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: pr.number,
+            const checkPrBuild = require('./.github/scripts/check-pr-build.js');
+            await checkPrBuild({
+              context,
+              github,
+              core,
+              filters: {
+                ignoredBranches: ['my/develop'],
+                recursiveDirectories: [
+                  'dts',
+                  'include',
+                  'src',
+                  'zephyr',
+                  'config_zephyr',
+                ],
+                directChildDirectories: [
+                  'boards/shields/nape',
+                  'snippets/nape-zephyr',
+                ],
+                exactFiles: [
+                  'CMakeLists.txt',
+                  'build_zephyr.yaml',
+                  '.github/workflows/build_zephyr.yml',
+                ],
+              },
             });
-            const isDirectChild = (path, directory) => {
-              const relative = path.slice(directory.length + 1);
-              return path.startsWith(`${directory}/`) &&
-                relative.length > 0 &&
-                !relative.includes('/');
-            };
-            const matchesPushPath = (filename) =>
-              ['dts', 'include', 'src', 'zephyr'].some((directory) =>
-                filename.startsWith(`${directory}/`)) ||
-              isDirectChild(filename, 'boards/shields/nape') ||
-              isDirectChild(filename, 'snippets/nape-zephyr') ||
-              filename.startsWith('config_zephyr/') ||
-              filename === 'CMakeLists.txt' ||
-              filename === 'build_zephyr.yaml' ||
-              filename === '.github/workflows/build_zephyr.yml';
-            const matchesPushPaths = files.some(({ filename, previous_filename }) =>
-              matchesPushPath(filename) ||
-              (previous_filename && matchesPushPath(previous_filename))
-            );
-
-            const runBuild = ignoredBranch || !matchesPushPaths;
-            core.info(`PR build required: ${runBuild}`);
-            core.setOutput('run_build', String(runBuild));
 
   build:
     needs: check-pr-build
