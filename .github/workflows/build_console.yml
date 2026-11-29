@@ -15,6 +15,7 @@ on:
       - 'config_console/**'
       - 'build_console.yaml'
       - '.github/workflows/build_console.yml'
+      - '.github/scripts/check-pr-build.js'
   pull_request:
   workflow_dispatch:
 
@@ -56,6 +57,7 @@ jobs:
                   'CMakeLists.txt',
                   'build_console.yaml',
                   '.github/workflows/build_console.yml',
+                  '.github/scripts/check-pr-build.js',
                 ],
               },
             });

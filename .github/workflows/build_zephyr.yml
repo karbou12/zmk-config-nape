@@ -14,6 +14,7 @@ on:
       - 'config_zephyr/**'
       - 'build_zephyr.yaml'
       - '.github/workflows/build_zephyr.yml'
+      - '.github/scripts/check-pr-build.js'
   pull_request:
   workflow_dispatch:
 
@@ -54,6 +55,7 @@ jobs:
                   'CMakeLists.txt',
                   'build_zephyr.yaml',
                   '.github/workflows/build_zephyr.yml',
+                  '.github/scripts/check-pr-build.js',
                 ],
               },
             });
