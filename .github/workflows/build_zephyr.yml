@@ -14,7 +14,6 @@ on:
       - 'config_zephyr/**'
       - 'build_zephyr.yaml'
       - '.github/workflows/build_zephyr.yml'
-      - '.github/scripts/check-pr-build.js'
   pull_request:
   workflow_dispatch:
 
@@ -22,43 +21,27 @@ jobs:
   check-pr-build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       pull-requests: read
     outputs:
-      run_build: ${{ steps.filter.outputs.run_build }}
+      run_build: ${{ github.event_name != 'pull_request' || github.head_ref == 'my/develop' || steps.filter.outputs.relevant != 'true' }}
     steps:
-      - uses: actions/checkout@main
-      - name: Check whether push would trigger this build
+      - name: Filter changed files
         id: filter
-        uses: actions/github-script@main
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@main
         with:
-          script: |
-            const checkPrBuild = require('./.github/scripts/check-pr-build.js');
-            await checkPrBuild({
-              context,
-              github,
-              core,
-              filters: {
-                ignoredBranches: ['my/develop'],
-                recursiveDirectories: [
-                  'dts',
-                  'include',
-                  'src',
-                  'zephyr',
-                  'config_zephyr',
-                ],
-                directChildDirectories: [
-                  'boards/shields/nape',
-                  'snippets/nape-zephyr',
-                ],
-                exactFiles: [
-                  'CMakeLists.txt',
-                  'build_zephyr.yaml',
-                  '.github/workflows/build_zephyr.yml',
-                  '.github/scripts/check-pr-build.js',
-                ],
-              },
-            });
+          filters: |
+            relevant:
+              - 'boards/shields/nape/*'
+              - 'dts/**'
+              - 'include/**'
+              - 'src/**'
+              - 'zephyr/**'
+              - 'CMakeLists.txt'
+              - 'snippets/nape-zephyr/*'
+              - 'config_zephyr/**'
+              - 'build_zephyr.yaml'
+              - '.github/workflows/build_zephyr.yml'
 
   build:
     needs: check-pr-build
