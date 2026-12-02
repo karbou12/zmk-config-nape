@@ -1,6 +1,7 @@
 // Copyright 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
 // SPDX-License-Identifier: MIT
 #include <dt-bindings/nape/common.h>
+#include <behaviors.dtsi>
 #include <mouse-gesture.dtsi>
 
 &zip_mouse_gesture {
