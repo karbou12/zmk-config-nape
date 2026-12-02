@@ -28,7 +28,7 @@ jobs:
       - name: Filter changed files
         id: filter
         if: github.event_name == 'pull_request'
-        uses: dorny/paths-filter@main
+        uses: dorny/paths-filter@master
         with:
           filters: |
             relevant:
