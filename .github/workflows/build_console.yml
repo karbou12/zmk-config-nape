@@ -52,3 +52,4 @@ jobs:
     with:
       config_path: "config_console"
       build_matrix_path: "build_console.yaml"
+      archive_name: "firmware_nape_console"

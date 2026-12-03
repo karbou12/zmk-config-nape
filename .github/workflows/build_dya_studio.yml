@@ -50,3 +50,4 @@ jobs:
     with:
       config_path: "config_dya_studio"
       build_matrix_path: "build_dya_studio.yaml"
+      archive_name: "firmware_nape_dya_studio"
