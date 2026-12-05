@@ -18,7 +18,7 @@
         };
 
         combo_center_win_snipe_layer {
-            bindings = <&lt_globe_macro L_SNIPE LC(C)>;
+            bindings = <&lt_globe_macro L_SNIPE SUB_MID_WIN>;
             key-positions = <NAPE_BTN_0 NAPE_BTN_1>;
             timeout-ms = <50>;
         };
@@ -30,7 +30,7 @@
         };
 
         combo_app_list {
-            bindings = <&lt_globe_macro L_GEST_APP LS(A)>;
+            bindings = <&lt_globe_macro L_GEST_APP SUB_APP_LIST>;
             key-positions = <NAPE_BTN_0 NAPE_BTN_2>;
             timeout-ms = <50>;
         };

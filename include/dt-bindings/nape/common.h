@@ -58,5 +58,9 @@
 #define ZOOM_PINCH_OUT       kp LG(LA(MINUS))
 
 // shortcut with globe
-#define APP_LIST   globe_macro LS(A)
-#define MAX_WIN    globe_macro LC(F)
+#define SUB_APP_LIST           LS(A)
+#define SUB_MAX_WIN            LC(F)
+#define SUB_MID_WIN            LC(C)
+#define APP_LIST   globe_macro SUB_APP_LIST
+#define MAX_WIN    globe_macro SUB_MAX_WIN
+#define MID_WIN    globe_macro SUB_MID_WIN
