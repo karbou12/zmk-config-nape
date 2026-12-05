@@ -67,4 +67,5 @@
 &scroll_runtime_input_processor {
     rotation-degrees = <270>;
     x-invert;
+    inertia-enabled;
 };
