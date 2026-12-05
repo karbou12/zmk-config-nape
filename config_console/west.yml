@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/karbou12
     - name: kot149
       url-base: https://github.com/kot149
+    - name: amgskobo
+      url-base: https://github.com/amgskobo
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -27,5 +29,8 @@ manifest:
     - name: zmk-mouse-gesture
       remote: kot149
       revision: v2
+    - name: zmk-input-inertia
+      remote: amgskobo
+      revision: main
   self:
     path: config

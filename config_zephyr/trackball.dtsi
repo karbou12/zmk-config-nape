@@ -3,6 +3,7 @@
 #include <dt-bindings/zmk/input_transform.h>
 #include <dt-bindings/nape/common.h>
 #include <nape/mouse_gesture.dtsi>
+#include <nape/mouse_inertia.dtsi>
 
 &trackball_listener {
     input-processors = <
@@ -18,6 +19,7 @@
             &zip_xy_to_scroll_mapper
             &zip_scroll_scaler 1 5
             &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
+            &zip_inertia
         >;
     };
 
