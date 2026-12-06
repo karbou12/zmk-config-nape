@@ -7,3 +7,4 @@ requires: [xiao]
 features:
   - keys
   - pointer
+  - studio
