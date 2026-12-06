@@ -32,6 +32,7 @@ jobs:
         with:
           filters: |
             relevant:
+              - 'README.md'
               - 'boards/shields/nape/*'
               - 'dts/**'
               - 'include/**'
