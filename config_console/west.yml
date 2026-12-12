@@ -27,8 +27,9 @@ manifest:
       remote: karbou12
       revision: feature/color-indication-api
     - name: zmk-mouse-gesture
-      remote: kot149
-      revision: v2
+      remote: karbou12
+      revision: feature/mouse-gesture-rgbled-feedback
+      import: true
     - name: zmk-input-inertia
       remote: amgskobo
       revision: main
