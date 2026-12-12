@@ -109,7 +109,6 @@ manifest:
       remote: karbou12
       revision: feature/mouse-gesture-rgbled-feedback
       import: true
-      groups: [dev]
     - name: zmk-trackball-shift
       remote: karbou12
       revision: main
