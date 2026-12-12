@@ -106,9 +106,9 @@ manifest:
       revision: feature/color-indication-api
       groups: [dev]
     - name: zmk-mouse-gesture
-      remote: kot149
-      revision: v2
-      groups: [dev]
+      remote: karbou12
+      revision: feature/mouse-gesture-rgbled-feedback
+      import: true
     - name: zmk-trackball-shift
       remote: karbou12
       revision: main
